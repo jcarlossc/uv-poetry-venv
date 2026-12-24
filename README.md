@@ -121,6 +121,285 @@ O uv também oferece uma interface semelhante ao pip.
 | ```uv pip sync requirements.txt``` | Sincronizar ambiente |
 | ```uv pip install -r requirements.txt``` | Instalar requirements |
 
+Atenção: essa interface é especialmente útil para migração de projetos antigos que utilizam pip e requirements.txt.
+
+10. Gerenciamento de ferramentas CLI
+
+O uv tool permite instalar ferramentas Python globalmente, sem misturar suas dependências com as do projeto.
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```uv tool run ruff``` | Executar ferramenta temporariamente |
+| ```uvx ruff``` | Atalho para executar ferramenta |
+| ```uv tool install ruff``` | Instalar ferramenta |
+| ```uv tool install mypy``` | Instalar mypy |
+| ```uv tool list``` | Listar ferramentas instaladas |
+| ```uv tool upgrade ruff``` | Atualizar ferramenta |
+| ```uv tool upgrade --all``` | Atualizar todas |
+| ```uv tool uninstall ruff``` | Desinstalar ferramenta |
+| ```uv tool dir``` | Mostrar diretório das ferramentas |
+| ```uv tool update-shell``` | Atualizar configuração do PATH |
+
+11. Build e publicação de pacotes
+
+Para projetos que serão distribuídos no PyPI.
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```uv build``` | Construir distribuição |
+| ```uv build --wheel``` | Construir somente wheel |
+| ```uv build --sdist``` | Construir somente sdist |
+| ```uv publish``` | Publicar distribuição |
+| ```uv publish --token TOKEN``` | Publicar usando token |
+| ```uv publish --dry-run``` | Simular publicação |
+
+Os arquivos gerados ficam normalmente em dist/.
+
+12. Controle de versão do projeto
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```uv version``` | Consultar versão |
+| ```uv version 0.2.0``` | Definir versão |
+| ```uv version --bump patch``` | Incrementar patch |
+| ```uv version --bump minor``` | Incrementar minor |
+| ```uv version --bump major``` | Incrementar major |
+
+13. Workspaces
+
+Para projetos com vários pacotes dentro de um mesmo repositório.
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```uv workspace list``` | Listar membros |
+| ```uv sync --all-packages``` | Sincronizar todos os pacotes |
+| ```uv run --all-packages comando``` | Executar com todos os membros |
+| ```uv add --package nome pandas``` | Adicionar dependência a um pacote específico |
+
+14. Autenticação
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```uv auth login``` | Autenticar serviço |
+| ```uv auth logout``` | Encerrar autenticação |
+| ```uv auth token``` | Consultar token |
+| ```uv auth dir``` | Exibir diretório de credenciais |
+
+15. Verificação e auditoria
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```uv format``` | Formatar código usando Ruff |
+| ```uv format --check``` | Verificar formatação |
+| ```uv format --diff``` | Mostrar diferenças |
+| ```uv check``` | Verificar tipos usando ty |
+| ```uv check --fix``` | Aplicar correções seguras |
+| ```uv audit``` | Auditar vulnerabilidades e status das dependências |
+
+Observação: uv check não substitui diretamente o mypy. Se você utiliza mypy, continue executando-o separadamente.
+
+16. Cache e configuração
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```uv cache dir``` | Mostrar diretório |
+| ```uv cache clean``` | Limpar cache |
+| ```uv cache clean pandas``` | Limpar cache de pacote |
+| ```uv cache prune``` | Remover arquivos não utilizados |
+| ```uv self update``` | Atualizar uv |
+| ```uv self version``` | Consultar versão do uv |
+
+17. Opções globais importantes
+
+Estas opções podem ser utilizadas em diferentes comandos:
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```--verbose``` | Exibir informações detalhadas |
+| ```--quiet``` | Reduzir mensagens |
+| ```--offline``` | Trabalhar sem internet |
+| ```--no-cache``` | Desabilitar cache |
+| ```--cache-dir``` | Definir diretório de cache |
+| ```--directory``` | Executar em outro diretório |
+| ```--project``` | Informar diretório do projeto |
+| ```--python``` | Selecionar interpretador |
+| ```--config-file``` | Informar arquivo de configuração |
+| ```--no-progress``` | Ocultar barras de progresso |
+| ```--help``` | Exibir ajuda |
+
+
+## Guia completo de comandos do Poetry (Python)
+
+O Poetry é uma ferramenta para gerenciamento de dependências, ambientes virtuais, empacotamento e publicação de projetos Python.
+
+Ele permite controlar praticamente todo o ciclo de vida de um projeto:
+1. Criar projetos Python.
+2. Gerenciar dependências.
+3. Criar e gerenciar ambientes virtuais.
+4. Instalar e atualizar bibliotecas.
+5. Gerenciar versões do Python.
+6. Executar scripts e comandos.
+7. Gerenciar grupos de dependências.
+8. Construir pacotes (.whl e .tar.gz).
+9. Publicar pacotes no PyPI.
+10. Validar e configurar projetos.
+
+A seguir, organizei os comandos por categoria, com exemplos de utilização no Windows.
+
+Observação: alguns comandos e opções variam conforme a versão do Poetry. Os exemplos consideram a interface moderna do Poetry 2.x.
+
+1. Ajuda e informações gerais
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry --version``` | Mostra a versão instalada. |
+| ```poetry --help``` | Exibe a ajuda geral. |
+| ```poetry list``` | Lista os comandos disponíveis. |
+| ```poetry about``` | Mostra informações do Poetry. |
+| ```poetry help add``` | Ajuda específica de um comando. |
+| ```poetry -v``` | Aumenta a verbosidade. |
+| ```poetry -vv``` | Exibe mais detalhes. |
+| ```poetry -vvv``` | Exibe informações de depuração. |
+| ```poetry -q``` | Executa sem mensagens comuns. |
+| ```poetry --no-interaction``` | Desativa perguntas interativas. |
+| ```poetry --no-plugins``` | Desativa plugins. |
+| ```poetry --no-cache``` | Ignora o cache durante o comando. |
+
+2. Criação e inicialização de projetos
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry new projeto``` | Cria um novo projeto. |
+| ```poetry new --src projeto``` | Cria projeto com estrutura src (padrão moderno). |
+| ```poetry new --flat projeto``` | Cria projeto sem estrutura src. |
+| ```poetry new -i projeto``` | Criação interativa. |
+| ```poetry init``` | Inicializa Poetry em um projeto existente. |
+| ```poetry init --no-interaction``` | Inicializa sem perguntas interativas. |
+| ```poetry init --name projeto``` | Define o nome. |
+| ```poetry init --python "^3.11"``` | Define a versão compatível do Python. |
+| ```poetry init --dependency requests``` | Adiciona uma dependência durante a inicialização. |
+
+3. Gerenciamento de dependências
+
+Esta é uma das partes mais importantes do Poetry.
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry add requests``` | Instala uma dependência. |
+| ```poetry add requests@latest``` | Adiciona a versão mais recente. |
+| ```poetry add requests@^2.32``` | Adiciona com restrição compatível. |
+| ```poetry add requests@~2.32``` | Restringe atualizações à série compatível. |
+| ```poetry add requests>=2.30``` | Define versão mínima. |
+| ```poetry add requests==2.32.3``` | Define versão exata. |
+| ```poetry remove requests``` | Remove uma dependência. |
+| ```poetry update``` | Atualiza as dependências permitidas. |
+| ```poetry update requests``` | Atualiza um pacote específico. |
+| ```poetry update --lock``` | Atualiza o lock sem instalar. |
+| ```poetry install``` | Instala as dependências. |
+| ```poetry sync``` | Sincroniza o ambiente com o lock. |
+| ```poetry lock``` | Gera ou atualiza o arquivo de lock. |
+| ```poetry lock --regenerate``` | Regenera o lock do zero. |
+| ```poetry show``` | Lista as dependências instaladas/resolvidas. |
+| ```poetry show requests``` | Exibe detalhes de um pacote. |
+| ```poetry show --tree``` | Exibe árvore de dependências. |
+| ```poetry show --outdated``` | Mostra pacotes desatualizados. |
+| ```poetry show --latest``` | Mostra as versões mais recentes. |
+| ```poetry show --top-level``` | Mostra dependências diretas. |
+| ```poetry search requests``` | Pesquisa pacotes (sujeito às limitações atuais do PyPI). |
+
+4. Grupos de dependências (Development Groups)
+
+Permitem separar dependências de produção, testes, documentação e qualidade de código.
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry add pytest --group dev``` | Adiciona ao grupo dev. |
+| ```poetry add pytest --group test``` | Adiciona ao grupo test. |
+| ```poetry add mkdocs --group docs``` | Adiciona ao grupo docs. |
+| ```poetry remove pytest --group dev``` | Remove do grupo dev. |
+| ```poetry install --with docs``` | Instala grupo opcional docs. |
+| ```poetry install --without docs``` | Exclui grupo docs. |
+| ```poetry install --only dev``` | Instala somente dev. |
+| ```poetry install --only main``` | Instala somente produção. |
+| ```poetry install --all-groups``` | Instala todos os grupos. |
+| ```poetry sync --with docs``` | Sincroniza incluindo docs. |
+| ```poetry sync --without dev``` | Sincroniza sem dev. |
+| ```poetry sync --only main``` | Sincroniza somente produção. |
+
+Atenção: grupos não opcionais são instalados por padrão. Para grupos opcionais, é necessário solicitá-los com --with.
+
+5. Ambientes virtuais (Virtual Environments)
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry env info``` | Informações do ambiente. |
+| ```poetry env info --path``` | Caminho do ambiente virtual. |
+| ```poetry env info --executable``` | Caminho do Python utilizado. |
+| ```poetry env list``` | Lista ambientes do projeto. |
+| ```poetry env list --full-path``` | Lista caminhos completos. |
+| ```poetry env activate``` | Exibe comando de ativação. |
+| ```poetry env remove --all``` | Remove todos os ambientes do projeto. |
+| ```poetry env remove 3.11``` | Remove ambiente Python 3.11. |
+| ```poetry env use 3.11``` | Seleciona Python 3.11. |
+| ```poetry env use python``` | Seleciona Python disponível no PATH. |
+
+6. Executar Python e scripts
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry run python``` | Executa o interpretador Python. |
+| ```poetry run python src/main.py``` | Executa o programa principal. |
+| ```poetry run pytest``` | Executa testes. |
+| ```poetry run pytest -v``` | Testes detalhados. |
+| ```poetry run pytest --cov=src``` | Executa testes com cobertura. |
+| ```poetry run ruff check .``` | Executa Ruff. |
+| ```poetry run ruff format .``` | Formata o código. |
+| ```poetry run mypy src``` | Verifica tipagem. |
+| ```poetry run pre-commit run --all-files``` | Executa todos os hooks. |
+| ```poetry run pip list``` | Lista pacotes do ambiente. |
+| ```poetry run pip show pandas``` | Informações de um pacote. |
+
+7. Configurações do Poetry
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry config --list``` | Lista configurações. |
+| ```poetry config virtualenvs.in-project true``` | Cria .venv no projeto. |
+| ```poetry config virtualenvs.in-project false``` | Usa localização padrão. |
+| ```poetry config virtualenvs.create false``` | Não cria ambientes virtuais. |
+| ```poetry config virtualenvs.create true``` | Permite criar ambientes virtuais. |
+| ```poetry config cache-dir``` | Consulta diretório de cache. |
+| ```poetry config --unset cache-dir``` | Remove configuração personalizada. |
+| ```poetry config --local ...``` | Define configuração local do projeto. |
+
+8. Validação do projeto
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry check``` | Valida pyproject.toml. |
+| ```poetry check --lock``` | Verifica também a existência do lock. |
+| ```poetry check --strict``` | Trata avisos como falhas. |
+| ```poetry debug info``` | Exibe informações para diagnóstico. |
+| ```poetry debug resolve``` | Investiga resolução de dependências. |
+| ```poetry debug resolve --tree``` | Exibe árvore da resolução. |
+| ```poetry debug tags``` | Exibe tags de compatibilidade de pacotes. |
+
+9. Construção e publicação de pacotes
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry build``` | Constrói o pacote. |
+| ```poetry build -f wheel``` | Gera somente .whl. |
+| ```poetry build -f sdist``` | Gera somente .tar.gz. |
+| ```poetry publish``` | Publica no repositório configurado. |
+| ```poetry publish --build``` | Constrói e publica. |
+| ```poetry publish -r pypi``` | Publica no repositório PyPI configurado. |
+| ```poetry publish -r testpypi	``` | ublica no TestPyPI configurado. |
+
+
+
+
+
 
 
 
