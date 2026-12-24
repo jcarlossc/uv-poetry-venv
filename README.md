@@ -396,6 +396,112 @@ Atenção: grupos não opcionais são instalados por padrão. Para grupos opcion
 | ```poetry publish -r pypi``` | Publica no repositório PyPI configurado. |
 | ```poetry publish -r testpypi	``` | ublica no TestPyPI configurado. |
 
+10. Gerenciamento de repositórios
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry source show``` | Lista fontes configuradas. |
+| ```poetry source add pypi URL``` | Adiciona uma fonte. |
+| ```poetry source remove nome``` | Remove uma fonte. |
+| ```poetry config repositories.nome URL``` | Configura repositório de publicação. |
+| ```poetry config http-basic.nome usuario senha``` | Configura autenticação. |
+
+Para credenciais, prefira variáveis de ambiente ou mecanismos seguros de armazenamento, em vez de colocar senhas diretamente no histórico do terminal
+
+11. Cache
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry cache list``` | Lista caches. |
+| ```poetry cache clear nome --all``` | Limpa um cache específico. |
+| ```poetry cache clear PyPI --all``` | Limpa o cache PyPI. |
+
+A limpeza do cache não remove as dependências do projeto.
+
+12. Gerenciamento da instalação do próprio Poetry
+
+O namespace self gerencia a instalação do Poetry e seus plugins.
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry self show``` | Exibe pacotes instalados na instalação do Poetry. |
+| ```poetry self show --tree``` | Exibe árvore de dependências. |
+| ```poetry self add poetry-plugin-export``` | Instala um plugin. |
+| ```poetry self remove poetry-plugin-export``` | Remove um plugin. |
+| ```poetry self update``` | Atualiza o Poetry. |
+| ```poetry self lock``` | Atualiza o lock da instalação. |
+| ```poetry self install``` | Instala dependências da instalação do Poetry. |
+
+Observação: a atualização do Poetry pode ser feita também pelo gerenciador utilizado para instalá-lo, como pipx upgrade poetry.
+
+13. Gerenciamento de versões do Python
+
+Nas versões recentes, Poetry 2.1+ oferece comandos experimentais para instalar e listar versões do Python.
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry python list``` | Lista versões disponíveis/instaladas. |
+| ```poetry python list --all``` | Lista todas as versões disponíveis. |
+| ```poetry python install 3.11``` | Instala Python 3.11. |
+| ```poetry python install 3.12``` | Instala Python 3.12. |
+| ```poetry python install 3.13``` | Instala Python 3.13. |
+| ```poetry python install 3.12 --reinstall``` | Reinstala uma versão. |
+
+Esse recurso de gerenciamento de versões é experimental.
+
+14. Plugins e comandos adicionais
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry self add nome-plugin``` | Instala plugin. |
+| ```poetry self remove nome-plugin``` | Remove plugin. |
+| ```poetry self show --tree``` | Inspeciona dependências e plugins. |
+
+Um detalhe importante: poetry shell não faz mais parte do núcleo nas versões modernas. Ele foi transferido para o plugin poetry-plugin-shell.
+
+15. Outros comandos importantes
+
+Alguns comandos adicionais merecem atenção:
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```poetry version``` | Exibe a versão do projeto. |
+| ```poetry version patch``` | Incrementa versão patch. |
+| ```poetry version minor``` | Incrementa versão minor. |
+| ```poetry version major``` | Incrementa versão major. |
+| ```poetry version 1.2.0``` | Define versão específica. |
+| ```poetry run comando``` | Executa qualquer comando no ambiente virtual. |
+| ```poetry export``` | Exporta dependências para requirements.txt (plugin). |
+| ```poetry python remove 3.11``` | Remove uma versão gerenciada do Python. |
+| ```poetry self show plugins``` | Lista plugins instalados. |
+| ```poetry self sync``` | Sincroniza a instalação do Poetry. |
+ 
+16. Opções importantes que podem acompanhar os comandos
+
+Estas opções são úteis para automação, scripts e GitHub Actions.
+
+| Opção |	Finalidade |
+| ----- | ---------- |
+| ```--help``` | Mostra ajuda. |
+| ```--verbose``` | Mais informações. |
+| ```-v``` | Verbosidade normal. |
+| ```-vv``` | Verbosidade detalhada. |
+| ```-vvv``` | Depuração. |
+| ```--quiet``` | Silencia mensagens. |
+| ```--no-interaction``` | Evita perguntas. |
+| ```--no-ansi``` | Desativa cores ANSI. |
+| ```--no-cache``` | Ignora cache. |
+| ```--dry-run``` | Simula a operação. |
+| ```--directory``` | Define diretório de execução. |
+| ```--project``` | Define outro diretório de projeto. |
+
+## Guia completo de comandos do .venv (Python)
+
+
+
+
+
+
 
 
 
