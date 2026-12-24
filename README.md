@@ -497,9 +497,169 @@ Estas opções são úteis para automação, scripts e GitHub Actions.
 
 ## Guia completo de comandos do .venv (Python)
 
+O venv é o módulo nativo do Python utilizado para criar ambientes virtuais isolados.
 
+Diferentemente do Poetry e do uv, o venv não gerencia diretamente as dependências do projeto. Sua responsabilidade principal é criar e configurar ambientes Python independentes.
 
+Importante: venv não possui uma CLI com dezenas de subcomandos. Ele possui um módulo Python, algumas opções de criação e comandos de ativação específicos para cada sistema operacional.
 
+1. Verificar o Python instalado
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```python --version``` | Exibe a versão do Python no PATH. |
+| ```python -V``` | Atalho para consultar a versão. |
+| ```py --version``` | Consulta a versão pelo Python Launcher. |
+| ```py -0p``` | Lista versões instaladas e seus caminhos. |
+| ```where.exe python``` | Localiza executáveis Python no PATH. |
+
+2. Criar ambientes virtuais
+
+Significado:
+
+| Parte |	Significado |
+| ----- | ----------- |
+| ```python``` | Interpretador Python. |
+| ```-m``` | Executa um módulo como programa. |
+| ```venv``` | Módulo responsável pelo ambiente virtual. |
+| ```.venv``` | Nome da pasta de destino. |
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```python -m venv .venv``` | Cria ambiente .venv. |
+| ```python -m venv venv``` | Cria ambiente venv. |
+| ```python -m venv ambiente``` | Cria ambiente personalizado. |
+| ```py -3.11 -m venv .venv``` | Cria usando Python 3.11. |
+| ```py -3.12 -m venv .venv``` | Cria usando Python 3.12. |
+| ```py -3.13 -m venv .venv``` | Cria usando Python 3.13. |
+| ```python -m venv pasta/ambiente``` | Cria em caminho específico. |
+
+3. Opções do comando venv
+
+O módulo venv possui as seguintes opções principais:
+
+| Opção | Finalidade |
+| ------- | ---------- |
+| ```--system-site-packages``` | Permite acessar pacotes instalados globalmente. |
+| ```--symlinks``` | Utiliza links simbólicos quando possível. |
+| ```--copies``` | Copia arquivos em vez de utilizar links. |
+| ```--clear``` | Limpa o diretório antes de criar o ambiente. |
+| ```--upgrade``` | Atualiza o ambiente para utilizar o Python em execução. |
+| ```--without-pip``` | Cria ambiente sem instalar pip. |
+| ```--prompt``` | Define o nome exibido no terminal. |
+| ```--upgrade-deps``` | Atualiza as dependências básicas instaladas no ambiente. |
+
+4. Ativar o ambiente virtual
+
+A ativação depende do sistema operacional e do terminal utilizado.
+
+```.venv\Scripts\Activate.ps1```
+```.venv\Scripts\Activate```
+
+5. Desativar o ambiente virtual
+
+```deactivate```
+
+8. Gerenciar dependências com pip dentro do venv
+
+O venv cria o ambiente, enquanto o pip instala e gerencia os pacotes.
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```python -m pip --version``` | Consulta a versão do pip. |
+| ```python -m pip install requests``` | Instala um pacote. |
+| ```python -m pip install pandas numpy``` | Instala vários pacotes. |
+| ```python -m pip install -r requirements.txt``` | Instala dependências de um arquivo. |
+| ```python -m pip install --upgrade requests``` | Atualiza um pacote. |
+| ```python -m pip uninstall requests``` | Remove um pacote. |
+| ```python -m pip list``` | Lista pacotes instalados. |
+| ```python -m pip show requests``` | Exibe informações de um pacote. |
+| ```python -m pip freeze``` | Lista pacotes e versões instaladas. |
+| ```python -m pip freeze > requirements.txt``` | Exporta dependências. |
+| ```python -m pip check``` | Verifica conflitos entre dependências. |
+| ```python -m pip cache info``` | Exibe informações do cache. |
+| ```python -m pip cache purge``` | Limpa o cache do pip. |
+| ```python -m pip install --upgrade pip``` | Atualiza o pip. |
+
+Minha recomendação: utilize python -m pip em vez de simplesmente pip. Assim você garante que o pip executado pertence ao interpretador Python selecionado.
+
+10. Atualizar o pip e as ferramentas básicas
+
+Ao criar um ambiente virtual, o Python instala o pip por padrão.
+
+```python -m pip install --upgrade pip```
+
+Para atualizar as ferramentas de empacotamento:
+
+```python -m pip install --upgrade setuptools wheel```
+
+Observação: nas versões modernas do Python, o setuptools não é mais instalado automaticamente como dependência básica do venv (desde Python 3.12). Instale-o somente se seu projeto precisar dele.
+
+10. Limpar, atualizar e recriar ambientes
+
+| Comando | Finalidade |
+| ------- | ---------- |
+| ```python -m venv .venv --clear``` | Limpa o ambiente existente e o recria. |
+| ```python -m venv .venv --upgrade``` | Atualiza o ambiente para o Python em execução. |
+| ```python -m venv .venv --upgrade-deps``` | Atualiza o pip para a versão mais recente disponível. |
+| ```python -m venv .venv --clear --upgrade-deps``` | Limpa, recria e atualiza dependências básicas. |
+
+Atenção: --clear apaga o conteúdo existente da pasta indicada. Não utilize se houver arquivos que deseja preservar.
+
+12. Arquivos e diretórios criados pelo venv
+
+```
+projeto/
+│
+├── .venv/
+│   │
+│   ├── Include/
+│   │
+│   ├── Lib/
+│   │   └── site-packages/
+│   │
+│   ├── Scripts/
+│   │   ├── activate
+│   │   ├── activate.bat
+│   │   ├── Activate.ps1
+│   │   ├── deactivate.bat
+│   │   ├── pip.exe
+│   │   └── python.exe
+│   │
+│   └── pyvenv.cfg
+│
+├── src/
+├── tests/
+└── requirements.txt
+```
+
+| Arquivo/pasta |	Finalidade |
+| ------------- | ---------- |
+| ```Include/``` | Arquivos de cabeçalho utilizados em determinadas compilações. |
+| ```Lib/``` | Bibliotecas do ambiente. |
+| ```site-packages/``` | Pacotes Python instalados. |
+| ```Scripts/``` | Executáveis e scripts de ativação no Windows. |
+| ```activate``` | Script de ativação para shells POSIX. |
+| ```Activate.ps1``` | Script de ativação PowerShell. |
+| ```Activate``` | Script de ativação CMD. |
+| ```activate.bat``` | Script de ativação CMD. |
+| ```python.exe``` | Interpretador do ambiente. |
+| ```pip.exe``` | Executável do pip. |
+| ```pyvenv.cfg``` | Configuração do ambiente virtual. |
+
+13. Comparação rápida: venv, Poetry e uv
+
+| Funcionalidade |	venv |	Poetry |	uv |
+| -------------- | ---- | ------ | -- |
+| Criar ambiente virtual	| ✅ | ✅ | ✅ |		
+| Gerenciar dependências	| ❌ | ✅ | ✅ |		
+| Criar lockfile	| ❌ | ✅ | ✅ |		
+| Instalar pacotes |	Com pip | ✅ | ✅ |		
+| Gerenciar versões Python |	❌ |	Parcialmente | ✅ |	
+| Construir pacotes	| ❌ | ✅ | ✅ |		
+| Publicar pacotes	| ❌ | ✅ | ✅ |		
+
+Minha recomendação: aprenda bem o venv, pois ele é nativo do Python e ajuda a compreender o funcionamento dos ambientes virtuais. Depois, utilize uv ou Poetry para gerenciar projetos com dependências mais complexas.
 
 
 
